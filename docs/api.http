@@ -1,0 +1,126 @@
+@baseUrl = http://127.0.0.1:4200
+@customerToken = paste-customer-jwt-here
+@adminToken = paste-admin-jwt-here
+@serviceId = paste-service-id-here
+@providerId = paste-provider-id-here
+@bookingId = paste-booking-id-here
+
+### Health
+GET {{baseUrl}}/health
+
+### Register customer
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Demo Customer",
+  "email": "demo.customer@example.com",
+  "password": "password123",
+  "role": "customer",
+  "phone": "+1 555 0199"
+}
+
+### Login seeded customer
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "customer@homeserve.test",
+  "password": "password123"
+}
+
+### Login seeded admin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@homeserve.test",
+  "password": "password123"
+}
+
+### Categories
+GET {{baseUrl}}/services/categories
+
+### List services
+GET {{baseUrl}}/services
+
+### Search services
+GET {{baseUrl}}/services?q=cleaning
+
+### Filter by category
+GET {{baseUrl}}/services?categoryId=cleaning
+
+### Filter by country
+GET {{baseUrl}}/services?country=United%20Kingdom
+
+### Get service
+GET {{baseUrl}}/services/{{serviceId}}
+
+### Get provider
+GET {{baseUrl}}/providers/{{providerId}}
+
+### Create booking
+POST {{baseUrl}}/bookings
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "serviceId": "{{serviceId}}",
+  "scheduledAt": "2026-06-12T10:00:00.000Z",
+  "address": "120 Maple Street, Austin, TX",
+  "notes": "Please bring eco-friendly supplies."
+}
+
+### My bookings
+GET {{baseUrl}}/bookings/my
+Authorization: Bearer {{customerToken}}
+
+### Request quote
+POST {{baseUrl}}/quotes
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "categoryId": "cleaning",
+  "serviceId": "{{serviceId}}",
+  "providerId": "{{providerId}}",
+  "description": "Move-out deep clean for a 3-bedroom home with oven and cabinets.",
+  "address": "120 Maple Street, Austin, TX",
+  "preferredDate": "2026-06-14"
+}
+
+### My quotes
+GET {{baseUrl}}/quotes/my
+Authorization: Bearer {{customerToken}}
+
+### Create payment intent
+POST {{baseUrl}}/payments/create-intent
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "bookingId": "{{bookingId}}",
+  "amount": 89,
+  "currency": "USD"
+}
+
+### Create review
+POST {{baseUrl}}/reviews
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "providerId": "{{providerId}}",
+  "serviceId": "{{serviceId}}",
+  "bookingId": "{{bookingId}}",
+  "rating": 5,
+  "comment": "On time, professional, and very thorough."
+}
+
+### Notifications
+GET {{baseUrl}}/notifications
+Authorization: Bearer {{customerToken}}
+
+### Admin dashboard
+GET {{baseUrl}}/admin/dashboard
+Authorization: Bearer {{adminToken}}
